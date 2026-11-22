@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "goals": [
+    {
+      "id": "demo-goal-english",
+      "name": "示例：提升英语阅读",
+      "description": "合成迁移示例，不含个人数据",
+      "archived": false,
+      "startDate": "2026-11-01",
+      "timeType": "duration",
+      "duration": 3,
+      "notes": "",
+      "phases": [
+        {
+          "id": "demo-phase-words",
+          "name": "基础词汇",
+          "notes": "",
+          "tasks": [
+            {
+              "id": "demo-task-one",
+              "name": "复习一组单词",
+              "done": true,
+              "date": "2026-11-01",
+              "priority": "中",
+              "notes": "旧完成时间未知"
+            },
+            {
+              "id": "demo-task-two",
+              "name": "整理阅读生词",
+              "done": false,
+              "date": "",
+              "priority": "无",
+              "notes": "待安排任务"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

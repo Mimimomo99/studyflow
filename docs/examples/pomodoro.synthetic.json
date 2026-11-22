@@ -1,0 +1,11 @@
+{
+  "settings": {
+    "focusMinutes": 25,
+    "restMinutes": 5,
+    "autoCycle": false,
+    "theme": "light"
+  },
+  "stats": {
+    "2026-11-01": { "count": 2, "durationMs": 3000000 }
+  }
+}

@@ -1,0 +1,62 @@
+name: Project checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-lock.txt
+      - run: python -m ruff check backend scripts
+      - run: python -m ruff format --check backend scripts
+      - run: python scripts/check_release.py
+      - run: python -m pytest -q
+        working-directory: backend
+      - run: python -m app.cli init
+        working-directory: backend
+      - run: python -m alembic check
+        working-directory: backend
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm run build
+        working-directory: frontend
+      - run: pnpm run format:check
+        working-directory: frontend
+  launcher:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sh start.sh --no-browser --port 8012
+        if: runner.os == 'Linux'
+      - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1 -NoBrowser -Port 8012
+        if: runner.os == 'Windows'
+      - run: python scripts/manage.py status --port 8012
+      - run: python scripts/manage.py backup
+      - run: python scripts/manage.py start --no-browser --port 8012
+      - run: python scripts/manage.py stop --port 8012
+        if: always()

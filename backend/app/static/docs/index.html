@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>StudyFlow · 中文接口文档</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/docs-assets/vendor/swagger-ui.css">
+  <link rel="stylesheet" href="/docs-assets/chinese.css">
+  <script defer src="/docs-assets/vendor/swagger-ui-bundle.js"></script>
+  <script defer src="/docs-assets/chinese.js"></script>
+</head>
+<body>
+  <header class="guide">
+    <div class="guide-brand"><span class="brand-mark" aria-hidden="true">学</span><span>StudyFlow <span class="brand-subtitle">个人学习与效率平台</span></span><span class="language-badge">简体中文</span></div>
+    <h1>学习平台 · 接口操作指南</h1>
+    <p class="guide-intro">这里可以查看并测试已经完成的后端功能。先选模块，再展开接口，按照中文说明填写参数。</p>
+    <div class="guide-steps" aria-label="操作步骤"><span><b>1</b> 展开想使用的接口</span><span><b>2</b> 点击“试填参数”</span><span><b>3</b> 填写后“执行请求”</span><span><b>4</b> 在下方查看返回结果</span></div>
+    <nav class="guide-links" aria-label="功能模块导航">
+      <a href="#/目标与计划">目标与计划</a><a href="#/专注计时">专注计时</a><a href="#/词汇记忆">词汇记忆</a><a href="#/学习报表">学习报表</a><a href="#/智能学习助手">智能学习助手</a><a href="#/旧数据迁移">旧数据迁移</a><a href="#/个人设置">个人设置</a>
+    </nav>
+    <details class="guide-help"><summary>第一次使用：参数、编号和英文标识怎么填？</summary>
+      <p>先创建任务，再将返回结果中的 <code>id</code> 填入计划或专注的“任务编号”。复习单词时，使用卡片的 <code>id</code> 和 <code>version</code>。</p>
+      <p>状态对照：<code>todo</code>＝待办，<code>in_progress</code>＝进行中，<code>done</code>＝已完成。<code>true</code>＝是，<code>false</code>＝否，<code>null</code>＝空值。</p>
+      <p>请求中的字段名和接口地址属于固定标识，旁边提供中文说明。执行“创建”“修改”“导入”等接口会保存数据；查看功能可以直接展开试用。</p>
+    </details>
+    <p class="stage-note">当前阶段：已接入智能记忆与学习复盘。在本地配置 API Key 后，先到“智能学习助手”查看配置并测试连接。日常使用的统一操作界面将在前端阶段提供。</p>
+  </header>
+  <main id="swagger-ui" aria-label="中文接口文档"><p class="loading-note">正在加载中文接口文档…</p></main>
+  <noscript><p class="load-error">请在浏览器中启用 JavaScript，以查看和操作接口文档。</p></noscript>
+</body>
+</html>
