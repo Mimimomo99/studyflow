@@ -2,6 +2,10 @@
 
 **把目标规划、专注执行与词汇复习，连接成一条可追溯的学习路径。**
 
+[![Project checks](https://github.com/Mimimomo99/studyflow/actions/workflows/backend.yml/badge.svg)](https://github.com/Mimimomo99/studyflow/actions/workflows/backend.yml)
+
+[GitHub 仓库](https://github.com/Mimimomo99/studyflow) · [提交问题](https://github.com/Mimimomo99/studyflow/issues) · [MIT License](LICENSE)
+
 StudyFlow 是一个本地运行、默认中文的全栈学习工作台。它从独立的计划工具和番茄钟重构而来，并从零加入间隔重复词汇引擎，让每天的计划、实际投入与复习结果进入同一份 SQLite 数据库，再通过报表与 LLM 辅助复盘形成反馈。
 
 ![StudyFlow 中文学习总览](docs/images/dashboard.jpg)
@@ -80,6 +84,11 @@ flowchart TB
 ## 快速开始
 
 先安装 **Python 3.12+** 和 **Node.js 24+**。首次运行需要联网下载依赖，API Key 可以稍后配置。
+
+```sh
+git clone https://github.com/Mimimomo99/studyflow.git
+cd studyflow
+```
 
 ### Windows
 
